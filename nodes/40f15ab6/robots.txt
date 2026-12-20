@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /s/a1f160dc.txt

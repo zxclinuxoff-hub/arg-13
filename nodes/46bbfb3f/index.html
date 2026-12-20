@@ -1,0 +1,41 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><title>· · ·</title><style>*{box-sizing:border-box}html{background:#040404;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#b4b4b0;font:13px/1.75 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+a{color:inherit}.g{width:1.55em;height:1.55em;display:inline-block;vertical-align:middle}
+.brand{padding:46px 18px 34px;text-align:center;font-size:10px;letter-spacing:.34em;color:#3d3d3d;text-transform:uppercase}
+.seal{display:block;white-space:pre-wrap;word-break:break-all;font-size:10px;line-height:1.5;color:#5a5a58;margin:0}
+.cap{font-size:10px;letter-spacing:.2em;color:#555;text-transform:uppercase}
+.reg{font-size:11px;color:#6a6a66;letter-spacing:.06em}
+
+body{background:radial-gradient(ellipse at 50% 30%,#161616 0%,#070707 55%,#020202 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+background:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 1px,transparent 3px);animation:sc 9s linear infinite}
+@keyframes sc{to{transform:translateY(6px)}}
+header{display:flex;justify-content:space-between;padding:16px 22px;font-size:9px;letter-spacing:.3em;color:#555}
+.stage{position:relative;width:min(980px,100%);margin:3vh auto 0}
+.stage img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 38%,transparent 72%);
+mask-image:radial-gradient(ellipse at 50% 50%,#000 38%,transparent 72%);animation:br 11s ease-in-out infinite}
+@keyframes br{0%,100%{opacity:.78}50%{opacity:1}}
+h1{margin:-6vw 0 0;text-align:center;font-weight:300;font-size:clamp(26px,7vw,64px);letter-spacing:.42em;color:#d6d6d2;padding-left:.42em}
+.sub{margin:6px 0 0;text-align:center;font-size:11px;letter-spacing:.7em;color:#606060;padding-left:.7em}
+.doc{width:min(640px,calc(100% - 40px));margin:64px auto 0;color:#8e8e8a}
+.doc h2{font-size:10px;letter-spacing:.3em;color:#666;font-weight:400;margin:38px 0 8px;text-transform:uppercase}
+.doc p{margin:0 0 12px}.doc code{color:#c8c8c4}
+.tv{border-left:1px solid #333;padding:6px 14px;color:#a0a09c;word-break:break-all}
+.sealbox{margin-top:46px;border-top:1px solid #222;padding-top:14px}
+</style></head><body>
+<header><span>ОБРАЗЕЦ № 13</span><span>ПРИЁМ ПРЕКРАЩЁН</span></header>
+<div class="stage"><img src="spider.png" width="1536" height="1024" alt=""></div>
+<h1>MORPHYNNE</h1><p class="sub">the dead internet</p>
+<main class="doc">
+<p>Снимок получен без источника. Сеть, из которой он пришёл, больше не отвечает.</p>
+<p>Шум на снимке не случаен. Он несёт больше, чем видно глазу. Первое чтение самое тихое.</p>
+<h2>выписка из реестра имён</h2>
+<p>В этой сети узлы не имеют номеров. Узел назван отпечатком ключей, которые к нему ведут: берётся строка
+<code>MORPH13|</code> и ключи, записанные через точку; от всей строки считается SHA-256; берутся первые шесть байт;
+они записываются в base32 строчными буквами без заполнения.</p>
+<p>Ключ состоит из двенадцати знаков по основанию тринадцать: <code>0 1 2 3 4 5 6 7 8 9 a b c</code>.
+Последний знак проверочный: сумма всех знаков кратна тринадцати. Ключ, не прошедший проверку, не ключ.</p>
+<p class="tv">[0123456789ab] → ydq42aqg4u<br>[0123456789ab, ba9876543210] → cwwyse3vkq</p>
+<p class="reg">реестр · следующий узел назван отпечатком: [образец]</p>
+<div class="sealbox"><div class="cap">запись под печатью · ключ: образец</div><code class="seal">eN9U8YQPzt+NgyACcgTZIA5P0OMwUE/3tgoTAMvfYTo9WKa3fz0ncqRE</code></div>
+</main><footer class="brand">morphynne — the dead internet</footer></body></html>

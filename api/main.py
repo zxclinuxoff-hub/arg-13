@@ -1,51 +1,50 @@
-import hashlib
-import hmac
+import logging
 import os
-import time
-from collections import defaultdict, deque
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from starlette.concurrency import run_in_threadpool
 
-app = FastAPI(title="ARG 13 Verification API", version="1.0.0")
+import gate
+
+log = logging.getLogger("gate")
+logging.basicConfig(level=logging.INFO)
+
+app = FastAPI(title="Gate", version="2.0.0", docs_url=None, redoc_url=None, openapi_url=None)
 origins = [v.strip() for v in os.getenv("ARG_ALLOWED_ORIGINS", "").split(",") if v.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["POST", "GET"],
+                   allow_headers=["Content-Type"])
 
-attempts = defaultdict(deque)
-WINDOW = 300
-LIMIT = 8
+limiter = gate.Limiter(per_key=10, window=300, global_limit=300)
+
 
 class Submission(BaseModel):
-    password: str = Field(min_length=1, max_length=256)
+    password: str = Field(min_length=1, max_length=512)
 
-def verify(value: str, encoded: str) -> bool:
-    try:
-        salt_hex, digest_hex = encoded.split(":", 1)
-        salt = bytes.fromhex(salt_hex)
-        expected = bytes.fromhex(digest_hex)
-    except (ValueError, TypeError):
-        return False
-    actual = hashlib.pbkdf2_hmac("sha256", value.encode(), salt, 310000)
-    return hmac.compare_digest(actual, expected)
+
+def client_key(request: Request) -> str:
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()[:64]
+    return request.client.host if request.client else "unknown"
+
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "project": "ARG 13"}
+    return {"status": "ok"}
+
 
 @app.post("/api/final/verify")
 async def final_verify(payload: Submission, request: Request):
-    ip = request.client.host if request.client else "unknown"
-    now = time.monotonic()
-    bucket = attempts[ip]
-    while bucket and now - bucket[0] > WINDOW:
-        bucket.popleft()
-    if len(bucket) >= LIMIT:
+    if not limiter.allow(client_key(request)):
         raise HTTPException(status_code=429, detail="RATE_LIMITED")
-    bucket.append(now)
     encoded = os.getenv("ARG_FINAL_PASSWORD_HASH", "")
     if not encoded:
+        log.error("ARG_FINAL_PASSWORD_HASH is not configured")
         raise HTTPException(status_code=503, detail="FINAL_GATE_NOT_CONFIGURED")
-    if not verify(payload.password.strip(), encoded):
-        return {"accepted": False, "message": "ACCESS DENIED"}
-    return {"accepted": True, "message": "по3дравляю чт0 ты тут.\\nТы од1н 1з н3мног1х кто ока3алсR зд3сь.\\n\\nНап1ши вл@дельцу в л1чку @morphynne и п0луч1 награду."}
+    ok = await run_in_threadpool(gate.verify, payload.password, encoded)
+    if not ok:
+        return {"accepted": False}
+    log.info("final gate: correct answer submitted")
+    return {"accepted": True, "message": gate.SUCCESS_TEXT}

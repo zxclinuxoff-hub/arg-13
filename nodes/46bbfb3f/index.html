@@ -32,10 +32,10 @@ h1{margin:-6vw 0 0;text-align:center;font-weight:300;font-size:clamp(26px,7vw,64
 <h2>выписка из реестра имён</h2>
 <p>В этой сети узлы не имеют номеров. Узел назван отпечатком ключей, которые к нему ведут: берётся строка
 <code>MORPH13|</code> и ключи, записанные через точку; от всей строки считается SHA-256; берутся первые шесть байт;
-они записываются в base32 строчными буквами без заполнения.</p>
+они записываются в base32 строчными буквами без заполнения; спереди ставится буква <code>x</code>.</p>
 <p>Ключ состоит из двенадцати знаков по основанию тринадцать: <code>0 1 2 3 4 5 6 7 8 9 a b c</code>.
 Последний знак проверочный: сумма всех знаков кратна тринадцати. Ключ, не прошедший проверку, не ключ.</p>
-<p class="tv">[0123456789ab] → ydq42aqg4u<br>[0123456789ab, ba9876543210] → cwwyse3vkq</p>
+<p class="tv">[0123456789ab] → xydq42aqg4u<br>[0123456789ab, ba9876543210] → xcwwyse3vkq</p>
 <p class="reg">реестр · следующий узел назван отпечатком: [образец]</p>
 <div class="sealbox"><div class="cap">запись под печатью · ключ: образец</div><code class="seal">eN9U8YQPzt+NgyACcgTZIA5P0OMwUE/3tgoTAMvfYTo9WKa3fz0ncqRE</code></div>
 </main><footer class="brand">morphynne — the dead internet</footer></body></html>

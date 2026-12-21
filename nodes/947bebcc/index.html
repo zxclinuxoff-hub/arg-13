@@ -17,13 +17,22 @@ button:hover{border-color:#777;color:#ddd}
 #o{margin-top:38px;white-space:pre-wrap;text-align:center;line-height:1.9;color:#d8d8d4;max-width:620px;min-height:40px}
 .sealbox{margin-top:50px;max-width:620px;width:100%}
 </style><style>:root{--bg:#000000;--bg2:#101010;--t:#bdbdbd;--a:#f2f2f2;--h:#ffffff;--d:#555555;--glow:rgba(255,255,255,.25)}html{background:var(--bg)!important}body{background-color:var(--bg)!important;color:var(--t)!important;background-image:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 62%)!important}h1,h2,.cap,.reg,.hdr,.hd span,.ph,.top,.ed,.brand,.l,.p b,.sub,.cut{color:var(--a)!important}h1{text-shadow:0 0 26px var(--glow)}.g,code,.blk,.eq b,.bk li,.hd b,.tx p{color:var(--h)!important}.seal{color:var(--d)!important}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,#000d 100%)}</style></head><body><!-- отпечаток: 76571c147986 --><main><h1>ВРАТА</h1>
-<form id="f" autocomplete="off"><input id="i" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label=""><button>ввод</button></form>
+<form id="f" autocomplete="off"><input id="i" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label=""><button id="b" type="button">ввод</button></form>
 <div id="o"></div>
 <div class="sealbox"><div class="cap">запись под печатью · ключ: [ряд, наложение]</div><code class="seal">G+5vImu6zIEQMDlB6vzTwHKb/q0zrWFa83toA51J7Qnujo9xhDz3QomG</code></div></main><footer class="brand">morphynne — the dead internet</footer>
 <script type="application/json" id="r">{"запись":"6:лунка"}</script>
-<script>const f=document.getElementById('f'),i=document.getElementById('i'),o=document.getElementById('o');
-f.addEventListener('submit',async e=>{e.preventDefault();const v=i.value.trim();if(!v)return;o.textContent='…';
-try{const r=await fetch('https://arg-13-api.onrender.com/api/final/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
-if(r.status===429){o.textContent='ТИШЕ. СЛИШКОМ МНОГО ПОПЫТОК.';return}
-if(!r.ok){o.textContent='ВРАТА МОЛЧАТ';return}
-const j=await r.json();o.textContent=j.accepted?j.message:'ОТКАЗАНО'}catch(_){o.textContent='СВЯЗЬ ПОТЕРЯНА'}});</script></body></html>
+<script>(function(){var f=document.getElementById('f'),i=document.getElementById('i'),o=document.getElementById('o'),b=document.getElementById('b'),busy=false;
+function show(t){o.textContent=t}
+function go(){if(busy)return;var v=i.value.trim();if(!v){show('');return}
+busy=true;b.disabled=true;show('…');
+var slow=setTimeout(function(){show('ВРАТА ПРОСЫПАЮТСЯ…')},4000);
+var ac=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ac)ac.abort()},75000);
+fetch('https://arg-13-api.onrender.com/api/final/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v}),signal:ac?ac.signal:undefined})
+.then(function(r){if(r.status===429){show('ТИШЕ. СЛИШКОМ МНОГО ПОПЫТОК.');return}
+if(!r.ok){show('ВРАТА МОЛЧАТ ('+r.status+')');return}
+return r.json().then(function(j){show(j.accepted?j.message:'ОТКАЗАНО')})})
+.catch(function(){show('СВЯЗЬ ПОТЕРЯНА. ПОПРОБУЙ ЕЩЁ РАЗ')})
+.then(function(){clearTimeout(slow);clearTimeout(to);busy=false;b.disabled=false})}
+f.addEventListener('submit',function(e){e.preventDefault();go()});
+b.addEventListener('click',function(e){e.preventDefault();go()});
+i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}})})();</script></body></html>
